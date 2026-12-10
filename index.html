@@ -1,2 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="個人自我介紹網站 — 專業健身教練、運動指導與健康生活。">
+  <title>個人介紹｜Fitness & Wellness</title>
+  <style>
+    :root {
+      --bg: #0b1110;
+      --panel: #121c19;
+      --panel-2: #172520;
+      --text: #f3f5ef;
+      --muted: #a8b6ad;
+      --accent: #c5e1a5;
+      --line: rgba(255,255,255,.12);
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11,17,16,.86); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-size: 13px; letter-spacing: .18em; font-weight: 800; color: var(--accent); }
+    .navlinks { display: flex; gap: 26px; color: var(--muted); font-size: 13px; }
+    .navlinks a:hover { color: var(--accent); }
+    .hero { padding: 105px 0 90px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 60px; align-items: center; }
+    .eyebrow { color: var(--accent); letter-spacing: .2em; font-size: 12px; font-weight: 700; }
+    h1 { font-size: clamp(42px, 6vw, 76px); line-height: 1.12; margin: 18px 0 22px; letter-spacing: -.04em; }
+    h1 span { color: var(--accent); }
+    .lead { max-width: 620px; color: var(--muted); font-size: 17px; }
+    .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; border-radius: 4px; font-size: 13px; font-weight: 700; border: 1px solid var(--accent); transition: .2s; }
+    .btn.primary { background: var(--accent); color: #142017; }
+    .btn:hover { transform: translateY(-2px); }
+    .portrait {
+      min-height: 430px; border: 1px solid var(--line); border-radius: 8px;
+      background: radial-gradient(circle at 50% 35%, #526b56 0, #263a30 34%, #14221c 70%);
+      display: flex; align-items: end; justify-content: center; overflow: hidden; position: relative;
+    }
+    .portrait::before { content: "YOUR PHOTO"; position: absolute; top: 22px; right: 22px; color: rgba(255,255,255,.45); font-size: 10px; letter-spacing: .2em; }
+    .portrait .silhouette { width: 58%; height: 76%; border-radius: 48% 48% 8px 8px; background: linear-gradient(145deg, rgba(222,235,204,.28), rgba(10,20,15,.35)); filter: blur(1px); }
+    section { padding: 82px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; gap: 25px; align-items: end; margin-bottom: 34px; }
+    h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.2; margin: 10px 0 0; }
+    .section-note { max-width: 440px; color: var(--muted); font-size: 14px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 26px; }
+    .card h3 { margin: 0 0 12px; font-size: 18px; }
+    .card p { color: var(--muted); margin: 0; font-size: 14px; }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 18px; }
+    .stat { background: var(--panel-2); padding: 22px; border-radius: 6px; }
+    .stat strong { display: block; font-size: 28px; color: var(--accent); }
+    .stat span { color: var(--muted); font-size: 12px; }
+    .skills { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .skill { padding: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 7px; }
+    .number { color: var(--accent); font-size: 12px; letter-spacing: .15em; }
+    .skill h3 { margin: 12px 0 8px; font-size: 17px; }
+    .skill p { margin: 0; color: var(--muted); font-size: 13px; }
+    .timeline { border-left: 1px solid rgba(197,225,165,.45); margin-left: 8px; padding-left: 28px; }
+    .item { position: relative; padding: 0 0 28px; }
+    .item::before { content: ""; position: absolute; width: 9px; height: 9px; background: var(--accent); border-radius: 50%; left: -33px; top: 8px; }
+    .item small { color: var(--accent); letter-spacing: .1em; }
+    .item h3 { margin: 5px 0; font-size: 17px; }
+    .item p { margin: 0; color: var(--muted); font-size: 14px; }
+    .contact { background: linear-gradient(120deg, #17251e, #101916); border: 1px solid var(--line); padding: 42px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .contact p { color: var(--muted); margin-bottom: 0; }
+    footer { padding: 28px 0; color: #819087; font-size: 12px; border-top: 1px solid var(--line); }
+    @media (max-width: 760px) {
+      .navlinks { gap: 12px; font-size: 11px; }
+      .hero { grid-template-columns: 1fr; padding: 70px 0; gap: 35px; }
+      .portrait { min-height: 300px; }
+      .section-head { display: block; }
+      .about-grid, .skills { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+      .contact { display: block; padding: 28px; }
+      .contact .btn { margin-top: 22px; }
+    }
+    @media (max-width: 430px) {
+      .wrap { width: min(var(--max), calc(100% - 28px)); }
+      .navlinks a:nth-child(2) { display: none; }
+      h1 { font-size: 43px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#home">PERSONAL PROFILE</a>
+      <div class="navlinks">
+        <a href="#about">關於我</a><a href="#expertise">專業領域</a><a href="#experience">經歷</a><a href="#contact">聯絡方式</a>
+      </div>
+    </nav>
+  </header>
 
-1231211211
+  <main>
+    <div class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">FITNESS · WELLNESS · PERFORMANCE</div>
+        <h1>用專業，<br><span>打造更好的自己。</span></h1>
+        <p class="lead">你好，我是一名健身與健康促進領域的專業教練。結合運動訓練、身體活動與個別化指導，陪伴不同背景的人建立可持續的健康生活。</p>
+        <div class="actions">
+          <a class="btn primary" href="#about">認識我</a>
+          <a class="btn" href="#contact">與我聯絡</a>
+        </div>
+      </div>
+      <div class="portrait" aria-label="個人照片預留區"><div class="silhouette"></div></div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">01 / ABOUT</div><h2>關於我</h2></div>
+          <p class="section-note">我相信訓練不只是追求外在體態，更是建立身體能力、自信與長期生活品質的過程。</p>
+        </div>
+        <div class="about-grid">
+          <div class="card">
+            <h3>我的理念</h3>
+            <p>以安全、科學與個人需求為核心，先理解每個人的身體狀況與目標，再設計適合的訓練方式。讓運動融入生活，而不是成為短暫的挑戰。</p>
+          </div>
+          <div class="card">
+            <h3>我的工作</h3>
+            <p>具備飯店健身中心與私人教學經驗，服務對象涵蓋一般健身族群、銀髮族及有不同運動需求的學員，提供重量訓練、體能建立與筋膜放鬆等指導。</p>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>12+</strong><span>年重量訓練經驗（可依實際情況修改）</span></div>
+          <div class="stat"><strong>1:1</strong><span>個別化訓練與需求評估</span></div>
+          <div class="stat"><strong>全齡</strong><span>多元年齡與體能程度的運動指導</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="expertise">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">02 / EXPERTISE</div><h2>專業領域</h2></div>
+          <p class="section-note">從基礎動作到進階體能，依照個人能力、生活型態與階段目標調整訓練內容。</p>
+        </div>
+        <div class="skills">
+          <article class="skill"><div class="number">01</div><h3>肌力與體態訓練</h3><p>重量訓練、肌肉發展、體態調整與基礎動作建立。</p></article>
+          <article class="skill"><div class="number">02</div><h3>銀髮族運動指導</h3><p>肌力、平衡、活動能力與日常生活功能訓練。</p></article>
+          <article class="skill"><div class="number">03</div><h3>活動度與筋膜放鬆</h3><p>伸展、活動度練習及輔具放鬆，協助改善動作品質。</p></article>
+          <article class="skill"><div class="number">04</div><h3>體能與健康促進</h3><p>依照個人狀況安排心肺耐力、肌耐力與功能性訓練。</p></article>
+          <article class="skill"><div class="number">05</div><h3>游泳與水域安全</h3><p>游泳教學、水中活動及水域安全相關指導。</p></article>
+          <article class="skill"><div class="number">06</div><h3>個別化課程規劃</h3><p>依年齡、職業、運動經驗與目標設計訓練方案。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">03 / EXPERIENCE</div><h2>經歷與證照</h2></div>
+          <p class="section-note">以下內容可依實際任職期間、證照名稱與授證單位補充或調整。</p>
+        </div>
+        <div class="timeline">
+          <div class="item"><small>現職</small><h3>台北文華東方酒店｜健身教練</h3><p>提供住客健身指導、個別化運動建議、筋膜放鬆及銀髮族運動指導。</p></div>
+          <div class="item"><small>過往經歷</small><h3>健身產業｜私人教練</h3><p>累積不同年齡與訓練程度學員的教學經驗，協助建立運動習慣與訓練能力。</p></div>
+          <div class="item"><small>專業證照</small><h3>體適能與水域安全相關證照</h3><p>C 級健身教練、C 級游泳教練、救生員及 CPR／急救相關訓練（請核對正式證照名稱）。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div><div class="eyebrow">04 / CONTACT</div><h2>一起開始下一步。</h2><p>歡迎洽詢課程合作、運動指導或專業交流。</p></div>
+          <a class="btn primary" href="mailto:your.email@example.com">寄送電子郵件</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© 2026 Personal Profile. All rights reserved.</div></footer>
+</body>
+</html>
